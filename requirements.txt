@@ -1,0 +1,7 @@
+pandas
+numpy
+requests
+boto3
+psycopg2-binary
+pyspark
+python-dotenv
