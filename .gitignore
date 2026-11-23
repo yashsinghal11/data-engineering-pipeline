@@ -1,0 +1,9 @@
+# ingore python  virtual enviorment file
+.venv/
+# ignore cache files /executing files cache
+__pycache__/
+*.pyc
+# ignore enviorment variables
+.env
+# ignore vscode
+.vscode/
