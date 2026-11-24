@@ -1,9 +1,22 @@
-# ingore python  virtual enviorment file
+# Virtual environment
 .venv/
-# ignore cache files /executing files cache
+venv/
+
+# Environment variables
+.env
+config/.env
+
+# Python cache
 __pycache__/
 *.pyc
-# ignore enviorment variables
-.env
-# ignore vscode
+
+# Logs
+logs/*.log
+
+# Generated data
+data/*.json
+data/*.csv
+data/*.parquet
+
+# IDE
 .vscode/
