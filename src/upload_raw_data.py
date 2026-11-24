@@ -26,7 +26,14 @@ s3_client=boto3.client(
      config=Config(signature_version="s3v4")
 )
 
-
+dynamodb=boto3.resource(
+     "dynamodb",
+     endpoint_url="http://localhost:8000",
+     aws_access_key_id="admin",
+     aws_secret_access_key="secret",
+     region_name="us-east-1"
+)
+metadata_table=dynamodb.Table("ingestion_metadata")
 def upload_raw_data():
      try:
           if not os.path.exists(LOCAL_FILE):
@@ -36,9 +43,26 @@ def upload_raw_data():
           s3_client.upload_file(LOCAL_FILE,BUCKET_NAME,OBJECT_KEY)
           logger.info("raw data uploaded successfully to s3://%s/%s",
                       BUCKET_NAME,OBJECT_KEY)
+          
+
+          metadata_table.put_item(
+               Item={
+                    "object_key":OBJECT_KEY,
+                    "bucket_name":BUCKET_NAME,
+                    "layer":"bronze",
+                    "source":"Open-Meteo",
+                    "file_format":"JSON",
+                    "status":"SUCCESS",
+                    "ingestion_date":INGESTION_DATE,
+                    "created_at":datetime.datetime.now().isoformat()
+               }
+          )
+          logger.info("Metadata stored sucessfully in dynamodb")
+
      except Exception:
           logger.exception("BRONZE data upload Fialed")
           raise
+
 
 if __name__=="__main__":
      upload_raw_data()
