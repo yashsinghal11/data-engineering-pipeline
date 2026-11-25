@@ -11,8 +11,22 @@ table = dynamodb.Table("ingestion_metadata")
 
 response = table.get_item(
     Key={
-        "object_key": "bronze/weather/ingestion_date=2026-11-24/ingestion_data.json"
+        "object_key": "bronze/weather/ingestion_date=2026-11-25/ingestion_data.json"
+ 
     }
 )
 
+response2 = table.get_item(
+    Key={
+        "object_key": "silver/weather/processing_date=2026-11-25/weather_cleaned.parquet"
+    }
+)
+
+response3 = table.get_item(
+    Key={
+        "object_key": "gold/weather/processing_date=2026-11-25/daily_summary_data.parquet"
+    }
+)
 print(response.get("Item"))
+print(response2.get("Item"))
+print(response3.get("Item"))

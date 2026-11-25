@@ -20,3 +20,11 @@ data/*.parquet
 
 # IDE
 .vscode/
+
+# Generated data and local database
+data/
+dynamodb-data/
+
+# Local database files
+*.db
+*.sqlite3
