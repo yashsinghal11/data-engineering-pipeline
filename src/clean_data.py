@@ -34,6 +34,6 @@ print((clean_df[check_cols]<0).sum())
 
 print(clean_df["time"].is_monotonic_increasing)
 
-print
+
 print(clean_df["time"].head(5))
 print(clean_df["time"].tail(5))
