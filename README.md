@@ -290,8 +290,8 @@ Example configuration (adapt variable names to your Python scripts):
 
 ```env
 S3_ENDPOINT_URL=http://localhost:8333
-AWS_ACCESS_KEY_ID=admin
-AWS_SECRET_ACCESS_KEY=secret
+AWS_ACCESS_KEY_ID=your_id
+AWS_SECRET_ACCESS_KEY=your_key
 
 S3_BUCKET_NAME=data-lake-practice
 
