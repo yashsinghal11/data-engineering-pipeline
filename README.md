@@ -11,15 +11,18 @@
 
 ---
 
-## 🎬 Project Walkthrough
+
+## 🎬 Watch the Pipeline in Action
 
 <div align="center">
 
-### From Raw Weather Data to Analytics-Ready Insights
+### 🌦️ End-to-End Weather Data Engineering Workflow
 
-![Animated Weather Data Pipeline](assets/pipeline-flow.gif)
+![Weather Data Pipeline Animation](assets/pipeline-flow.gif)
 
-*Watch how weather data moves through ingestion, Bronze, Silver, Gold, and PostgreSQL.*
+**Open-Meteo → Python → Bronze → Silver → Gold → PostgreSQL**
+
+*An animated overview of the complete data engineering workflow.*
 
 </div>
 
