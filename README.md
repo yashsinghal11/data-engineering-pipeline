@@ -11,6 +11,46 @@
 
 ---
 
+## 🎬 Project Walkthrough
+
+<div align="center">
+
+### From Raw Weather Data to Analytics-Ready Insights
+
+![Animated Weather Data Pipeline](assets/pipeline-flow.gif)
+
+*Watch how weather data moves through ingestion, Bronze, Silver, Gold, and PostgreSQL.*
+
+</div>
+
+### 🔄 How the Pipeline Works
+
+| Stage | Process | Technology |
+|---|---|---|
+| 01 | Fetch historical weather data | Open-Meteo API |
+| 02 | Store raw JSON data | SeaweedFS - Bronze |
+| 03 | Clean and validate records | Python + Pandas |
+| 04 | Store cleaned Parquet data | SeaweedFS - Silver |
+| 05 | Generate daily weather summaries | Apache Spark |
+| 06 | Store aggregated datasets | SeaweedFS - Gold |
+| 07 | Load dimensional data | PostgreSQL |
+| 08 | Schedule and orchestrate workflows | Apache Airflow |
+
+### 🎥 Video Demonstration
+
+A complete project demonstration can be embedded here once recorded.
+
+<!-- Replace YOUR_VIDEO_ID with your YouTube video ID -->
+
+<div align="center">
+
+[![Watch Project Demo](https://img.youtube.com/vi/YOUR_VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=YOUR_VIDEO_ID)
+
+**▶ Watch the Complete Project Demonstration**
+
+</div>
+
+
 ## 📌 Overview
 
 This project implements a weather data engineering pipeline using historical weather data from the **Open-Meteo API**.
@@ -369,3 +409,10 @@ s3 = boto3.client(
     "s3",
     endpoint_url="http://localhost:8333",
     aws_access_key
+
+
+
+
+
+
+
